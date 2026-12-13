@@ -21,6 +21,7 @@ export async function GET() {
       contact,
       stats,
       socialLinks,
+      recommendations,
     ] = await Promise.all([
       prisma.hero.findFirst().catch(() => null),
       prisma.aboutMe.findFirst().catch(() => null),
@@ -35,6 +36,9 @@ export async function GET() {
       prisma.portfolioStat.findFirst().catch(() => null),
       prisma.socialMediaLink
         .findMany({ orderBy: { order: "asc" } })
+        .catch(() => []),
+      prisma.recommendation
+        .findMany({ orderBy: [{ featured: "desc" }, { order: "asc" }] })
         .catch(() => []),
     ]);
 
@@ -52,6 +56,7 @@ export async function GET() {
       contact,
       stats,
       socialLinks,
+      recommendations,
     });
   } catch (error) {
     console.error("Error fetching portfolio data:", error);

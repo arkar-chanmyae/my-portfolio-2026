@@ -140,3 +140,24 @@ model SocialMediaLink {
 
   @@map("social_media_links")
 }
+
+model Recommendation {
+  id               String   @id @map("_id") @db.ObjectId @default(auto())
+  order            Int      @default(0)
+  authorName       String
+  authorRole       String
+  authorCompany    String
+  relationship     String
+  date             String
+  content          String
+  tags             String[] @default([])
+  source           String   @default("LinkedIn")
+  authorProfileUrl String?
+  documentUrl      String?
+  authorAvatarUrl  String?
+  featured         Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("recommendations")
+}

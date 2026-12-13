@@ -7,6 +7,7 @@ import { HeroSection } from "@/components/hero-section";
 import { ProjectsSection } from "@/components/projects-section";
 import { WorkExperienceSection } from "@/components/work-experience-section";
 import { EducationSection } from "@/components/education-section";
+import { RecommendationsSection } from "@/components/recommendations-section";
 // import { SkillsSection } from "@/components/skills-section";
 import { TechStackSection } from "@/components/tech-stack-section";
 import { ContactSection } from "@/components/contact-section";
@@ -58,6 +59,8 @@ export default function AgenticPage() {
       <TechStackSection portfolio={portfolio} />
 
       <EducationSection portfolio={portfolio} />
+
+      <RecommendationsSection portfolio={portfolio} />
 
       <ContactSection portfolio={portfolio} />
 

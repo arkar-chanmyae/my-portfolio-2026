@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 
-const NAV_LINKS = [
+const NAV_LINKS: { label: string; href: string; isTop?: boolean }[] = [
   { label: "Work Experience", href: "#work-experience" },
   { label: "Projects", href: "#projects" },
   // { label: "Skills", href: "#skills" },
   { label: "Tech Stack", href: "#techstack" },
   // { label: "Pricing", href: "#pricing" },
   { label: "Education", href: "#education" },
+  { label: "Recommendations", href: "#recommendations" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -53,7 +54,7 @@ export function MobileNav({ portfolio }: MobileNavProps) {
 
   return (
     <div className="fixed top-4 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
-      <div className="pointer-events-auto w-full max-w-3xl">
+      <div className="pointer-events-auto w-full max-w-4xl">
         {/* Main bar */}
         <nav
           className="flex items-center justify-between px-5 py-3 rounded-2xl border border-ink/[0.06]"
@@ -69,7 +70,7 @@ export function MobileNav({ portfolio }: MobileNavProps) {
 
           {/* Desktop links */}
           <div
-            className="hidden md:flex items-center gap-7"
+            className="hidden md:flex items-center gap-4 lg:gap-6"
             style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
           >
             {NAV_LINKS.map((l) => (
@@ -77,7 +78,7 @@ export function MobileNav({ portfolio }: MobileNavProps) {
                 key={l.label}
                 href={l.href}
                 onClick={(e) => handleLinkClick(e, l.href, l.isTop)}
-                className="text-[11px] text-ink/60 hover:text-ink transition-colors duration-200 tracking-wide font-medium"
+                className="text-[11px] text-ink/60 hover:text-ink transition-colors duration-200 tracking-wide font-medium whitespace-nowrap"
               >
                 {l.label.toUpperCase()}
               </a>
@@ -106,7 +107,7 @@ export function MobileNav({ portfolio }: MobileNavProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 download
-                className="text-[11px] px-4 py-2 rounded-xl border border-ink/10 text-ink/60 hover:text-ink hover:border-ink/20 hover:bg-ink/[0.03] transition-all duration-200 tracking-wide font-medium hidden md:block"
+                className="text-[11px] px-4 py-2 rounded-xl border border-ink/10 text-ink/60 hover:text-ink hover:border-ink/20 hover:bg-ink/[0.03] transition-all duration-200 tracking-wide font-medium hidden md:block whitespace-nowrap"
                 style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
               >
                 DOWNLOAD CV
@@ -118,7 +119,7 @@ export function MobileNav({ portfolio }: MobileNavProps) {
                     "CV file is not configured in the database yet. Convert your Google Drive link to direct download and set it in hero.resumeFile!",
                   )
                 }
-                className="text-[11px] px-4 py-2 rounded-xl border border-ink/10 text-ink/60 hover:text-ink hover:border-ink/20 hover:bg-ink/[0.03] transition-all duration-200 tracking-wide font-medium hidden md:block"
+                className="text-[11px] px-4 py-2 rounded-xl border border-ink/10 text-ink/60 hover:text-ink hover:border-ink/20 hover:bg-ink/[0.03] transition-all duration-200 tracking-wide font-medium hidden md:block whitespace-nowrap"
                 style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
               >
                 DOWNLOAD CV
@@ -160,7 +161,7 @@ export function MobileNav({ portfolio }: MobileNavProps) {
         {/* Mobile dropdown */}
         <div
           className="md:hidden mt-2 overflow-hidden transition-all duration-300 ease-in-out"
-          style={{ maxHeight: open ? "380px" : "0px", opacity: open ? 1 : 0 }}
+          style={{ maxHeight: open ? "440px" : "0px", opacity: open ? 1 : 0 }}
         >
           <div
             className="rounded-2xl border border-ink/[0.06] px-2 py-2 flex flex-col"

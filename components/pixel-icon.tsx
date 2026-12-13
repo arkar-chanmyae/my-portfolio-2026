@@ -5,7 +5,13 @@ import { useEffect, useRef } from "react";
 // Each icon is a 12×12 pixel grid animated at 60fps with RAF
 // Colors are black at varying opacity to match the light theme
 
-type IconType = "platform" | "agents" | "workflow" | "integrations" | "pricing";
+type IconType =
+  | "platform"
+  | "agents"
+  | "workflow"
+  | "integrations"
+  | "pricing"
+  | "recommendations";
 
 interface PixelIconProps {
   type: IconType;
@@ -242,6 +248,42 @@ function drawPricing(ctx: CanvasRenderingContext2D, W: number, t: number) {
   });
 }
 
+// ── Recommendations icon: pixel speech bubble with animated quote marks ──────
+const RECOMMENDATION_SHAPE = [
+  [0, 1, 1, 1, 1, 1, 1, 1, 0],
+  [1, 0, 2, 0, 0, 2, 0, 0, 1],
+  [1, 0, 2, 2, 0, 2, 2, 0, 1],
+  [1, 0, 0, 0, 0, 0, 0, 0, 1],
+  [1, 0, 2, 2, 2, 2, 2, 0, 1],
+  [0, 1, 1, 1, 1, 1, 1, 1, 0],
+  [0, 0, 1, 1, 0, 0, 0, 0, 0],
+  [0, 0, 1, 0, 0, 0, 0, 0, 0],
+];
+
+function drawRecommendations(
+  ctx: CanvasRenderingContext2D,
+  W: number,
+  t: number,
+) {
+  const rows = RECOMMENDATION_SHAPE.length;
+  const cols = RECOMMENDATION_SHAPE[0].length;
+  const ps = Math.floor(W / (cols + 1));
+  const offX = Math.floor((W - cols * ps) / 2);
+  const offY = Math.floor((W - rows * ps) / 2);
+
+  RECOMMENDATION_SHAPE.forEach((row, r) => {
+    row.forEach((cell, c) => {
+      if (!cell) return;
+      const alpha =
+        cell === 1
+          ? 0.5 + 0.2 * Math.sin(t * 0.002 + c * 0.3)
+          : 0.28 + 0.65 * ((Math.sin(t * 0.003 - c * 0.6 - r * 0.4) + 1) / 2);
+      ctx.fillStyle = `rgba(${(ctx as any).__ink ?? "0,0,0"},${alpha})`;
+      ctx.fillRect(offX + c * ps, offY + r * ps, ps - 1, ps - 1);
+    });
+  });
+}
+
 // ── Canvas wrapper ────────────────────────────────────────────────────────────
 export function PixelIcon({ type, size = 40 }: PixelIconProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -283,6 +325,9 @@ export function PixelIcon({ type, size = 40 }: PixelIconProps) {
           break;
         case "pricing":
           drawPricing(ctx, size, t);
+          break;
+        case "recommendations":
+          drawRecommendations(ctx, size, t);
           break;
       }
 
